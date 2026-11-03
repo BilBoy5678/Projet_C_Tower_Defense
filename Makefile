@@ -13,6 +13,13 @@ OBJ = $(SRC:.c=.o)
 tower_defense: $(OBJ)
 	$(CC) $(OBJ) -o tower_defense $(LIBS)
 
+# On indique ici que les .o dépendent aussi des .h dans src/
+src/map.o: src/map.c src/map.h
+	$(CC) $(CFLAGS) -c src/map.c -o src/map.o
+
+src/main.o: src/main.c src/map.h
+	$(CC) $(CFLAGS) -c src/main.c -o src/main.o
+
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
