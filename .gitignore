@@ -1,4 +1,6 @@
 *.o
 tower_defense
 tower_defense.exe
+test_tir
+test_tir.exe
 .vscode/

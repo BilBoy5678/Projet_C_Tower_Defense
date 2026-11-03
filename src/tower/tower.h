@@ -1,0 +1,1 @@
+//Sert d'initialisateur pour créer une tour, tower .c en aura besoin

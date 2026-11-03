@@ -1,5 +1,6 @@
 CC = gcc
-CFLAGS = -Wall -Wextra
+CFLAGS = -Wall -Wextra -Isrc
+CFLAGS += $(shell sdl-config --cflags)
 
 ifeq ($(OS),Windows_NT)
     LIBS = -lmingw32 -lSDLmain -lSDL -lSDL_gfx -lm
@@ -7,7 +8,7 @@ else
     LIBS = -lSDL -lSDL_gfx -lm
 endif
 
-SRC = $(wildcard src/*.c)
+SRC = $(wildcard src/*.c) $(wildcard src/*/*.c)
 OBJ = $(SRC:.c=.o)
 
 tower_defense: $(OBJ)
@@ -25,3 +26,6 @@ src/main.o: src/main.c src/map.h
 
 clean:
 	rm -f src/*.o tower_defense tower_defense.exe
+
+test_tir: tests/test_tir.c
+	$(CC) $(CFLAGS) tests/test_tir.c -o test_tir $(LIBS)
