@@ -29,3 +29,6 @@ clean:
 
 test_tir: tests/test_tir.c
 	$(CC) $(CFLAGS) tests/test_tir.c -o test_tir $(LIBS)
+
+test_tower: tests/test_tower.c src/tower/tower.c
+	$(CC) -Wall -Wextra -Isrc tests/test_tower.c src/tower/tower.c -o test_tower -lm
