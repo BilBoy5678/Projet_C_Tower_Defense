@@ -32,7 +32,7 @@ static Enemy *find_target(Tower *t, Enemy *ennemis, int nb_ennemis) {
     return cible;
 }
 
-void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis, float dt) {
+void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis,Projectile *projectiles, int nb_projectiles, float dt) {
     t->recharge -= dt;
     if (t->recharge > 0)
         return;
@@ -43,10 +43,6 @@ void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis, float dt) {
         return;
     }
 
-    cible->pv -= t->degats;
-    if (cible->pv <= 0) {
-        cible->pv = 0;
-        cible->vivant = 0;
-    }
-    t->recharge = 1.0f / t->cadence;
+    if (projectile_spawn(projectiles, nb_projectiles, t->x, t->y, t->degats, cible))
+        t->recharge = 1.0f / t->cadence;
 }

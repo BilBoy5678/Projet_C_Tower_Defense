@@ -17,4 +17,6 @@ typedef struct {
 int projectile_spawn(Projectile *projectiles, int nb_max,
                      float x, float y, int degats, Enemy *cible);
 
+void projectile_update(Projectile *projectiles, int nb_max, float dt);
+
 #endif

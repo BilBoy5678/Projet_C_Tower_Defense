@@ -3,9 +3,10 @@
 
 #include <stddef.h>
 #include "tower/projectile.h"
+#include <math.h>
 
 int projectile_spawn(Projectile *projectiles, int nb_max, float x, float y , int degats, Enemy *cible){
-    for (int i = 0; i < MAX_PROJECTILES; i++) {
+    for (int i = 0; i < nb_max; i++) {
         if (!projectiles[i].actif) {
             projectiles[i].x = x;
             projectiles[i].y = y;
@@ -17,4 +18,34 @@ int projectile_spawn(Projectile *projectiles, int nb_max, float x, float y , int
         }
     }
     return 0; //si le tableau est plein, pas de tir initialisé
+}
+
+void projectile_update(Projectile *projectiles, int nb_max, float dt){
+    float dx, dy;
+    float distance;
+    for (int i = 0; i < nb_max; i++){
+        if (!projectiles[i].actif){
+            continue;
+        }
+        else if (!projectiles[i].cible->vivant){  
+            projectiles[i].actif = 0;
+        }
+        else {
+            dx = projectiles[i].cible->x -projectiles[i].x;
+            dy = projectiles[i].cible->y -projectiles[i].y;
+            distance = sqrtf(dx * dx + dy * dy);
+
+            if (distance < 0.2f){
+                projectiles[i].cible->pv -= projectiles[i].degats;
+                projectiles[i].actif = 0;
+                if (projectiles[i].cible->pv <= 0) {
+                    projectiles[i].cible->vivant = 0;
+                }
+            }
+            else{
+                projectiles[i].x += dx / distance * projectiles[i].vitesse *dt;
+                projectiles[i].y += dy / distance * projectiles[i].vitesse *dt;
+            }
+        }
+    }
 }
