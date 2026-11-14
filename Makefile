@@ -32,3 +32,6 @@ test_tir: tests/test_tir.c
 
 test_tower: tests/test_tower.c src/tower/tower.c src/tower/projectile.c
 	$(CC) -Wall -Wextra -Isrc tests/test_tower.c src/tower/tower.c src/tower/projectile.c -o test_tower -lm
+
+test_behavior: tests/test_behavior.c src/tower/tower.c src/tower/behavior.c src/tower/projectile.c
+	$(CC) -Wall -Wextra -Isrc tests/test_behavior.c src/tower/tower.c src/tower/behavior.c src/tower/projectile.c -o test_behavior -lm

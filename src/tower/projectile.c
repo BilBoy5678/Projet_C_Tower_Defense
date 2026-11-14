@@ -31,8 +31,8 @@ void projectile_update(Projectile *projectiles, int nb_max, float dt){
             projectiles[i].actif = 0;
         }
         else {
-            dx = projectiles[i].cible->x -projectiles[i].x;
-            dy = projectiles[i].cible->y -projectiles[i].y;
+            dx = projectiles[i].cible->x - projectiles[i].x;
+            dy = projectiles[i].cible->y - projectiles[i].y;
             distance = sqrtf(dx * dx + dy * dy);
 
             if (distance < 0.2f){
