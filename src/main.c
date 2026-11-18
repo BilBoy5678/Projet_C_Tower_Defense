@@ -1,6 +1,6 @@
 #define SDL_MAIN_HANDLED
 #include <SDL/SDL.h>
-#include "map.h" // <--- 1. On l'ajoute ici
+#include "map.h"
 
 int main(int argc, char *argv[]) {
     (void)argc;
@@ -16,7 +16,6 @@ int main(int argc, char *argv[]) {
     }
     SDL_WM_SetCaption("Tower Defense", NULL);
 
-    // <--- 2. On initialise la carte une seule fois ici
     Map ma_carte;
     map_init(&ma_carte);
 
@@ -24,13 +23,16 @@ int main(int argc, char *argv[]) {
     SDL_Event event;
     while (actif) {
         while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT)
+            if (event.type == SDL_QUIT) {
                 actif = 0;
+            } else if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT) {
+                int gx, gy;
+                map_pixel_to_grid(event.button.x, event.button.y, &gx, &gy);
+                map_place_turret(&ma_carte, gx, gy);
+            }
         }
 
         SDL_FillRect(ecran, NULL, SDL_MapRGB(ecran->format, 30, 30, 30));
-
-        // <--- 3. On l'affiche à chaque tour de boucle ici, juste avant de flip
         map_render(&ma_carte, ecran);
 
         SDL_Flip(ecran);
