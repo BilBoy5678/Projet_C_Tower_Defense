@@ -2,6 +2,7 @@
 #define MAP_H
 
 #include <SDL/SDL.h>
+#include "map/enemy.h"
 
 #define MAP_WIDTH 16
 #define MAP_HEIGHT 12

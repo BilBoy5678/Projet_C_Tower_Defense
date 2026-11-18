@@ -1,6 +1,9 @@
 #define SDL_MAIN_HANDLED
 #include <SDL/SDL.h>
 #include "map.h"
+#include "tower/tower.h"
+#include "tower/behavior.h"
+#include "tower/projectile.h"
 
 int main(int argc, char *argv[]) {
     (void)argc;
