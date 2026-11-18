@@ -22,7 +22,7 @@ int main(int argc, char *argv[]) {
         SDL_Quit();
         return 1;
     }
-    SDL_WM_SetCaption("Tower Defense - Integration", NULL);
+    SDL_WM_SetCaption("Tower Defense - Test Tirs", NULL);
 
     Map ma_carte;
     map_init(&ma_carte);
@@ -32,8 +32,13 @@ int main(int argc, char *argv[]) {
 
     Projectile projectiles[MAX_PROJECTILES] = {0};
 
-    int nb_ennemis = 0;
-    Enemy *ennemis = NULL; 
+    // --- ENNEMI DE TEST POUR VOIR LES TIRS ---
+    int nb_ennemis = 1;
+    Enemy ennemis[1];
+    ennemis[0].x = 2.0f;  // Position sur le chemin en S
+    ennemis[0].y = 2.0f;
+    ennemis[0].pv = 100;
+    ennemis[0].vivant = 1;
 
     Uint32 avant = SDL_GetTicks();
     int actif = 1;
@@ -60,15 +65,25 @@ int main(int argc, char *argv[]) {
             }
         }
 
+        // Mises à jour des tours et des projectiles avec notre ennemi test
         for (int i = 0; i < nb_tourelles; i++) {
             tower_update(&tourelles[i], ennemis, nb_ennemis, projectiles, MAX_PROJECTILES, dt);
         }
 
         projectile_update(projectiles, MAX_PROJECTILES, dt);
 
+        // Affichage
         SDL_FillRect(ecran, NULL, SDL_MapRGB(ecran->format, 30, 30, 30));
         map_render(&ma_carte, ecran);
 
+        // Dessiner l'ennemi test (en rouge vif)
+        if (ennemis[0].vivant) {
+            int ex = (int)(ennemis[0].x * TILE_SIZE + TILE_SIZE / 2);
+            int ey = (int)(ennemis[0].y * TILE_SIZE + TILE_SIZE / 2);
+            filledCircleRGBA(ecran, ex, ey, 12, 220, 50, 50, 255);
+        }
+
+        // Dessiner les projectiles (en jaune)
         for (int i = 0; i < MAX_PROJECTILES; i++) {
             if (projectiles[i].actif) {
                 int px = (int)(projectiles[i].x * TILE_SIZE + TILE_SIZE / 2);
