@@ -10,28 +10,30 @@ endif
 
 SRC = $(wildcard src/*.c) $(wildcard src/*/*.c)
 OBJ = $(SRC:.c=.o)
+TOWER = src/tower/tower.c src/tower/behavior.c src/tower/projectile.c
 
 tower_defense: $(OBJ)
 	$(CC) $(OBJ) -o tower_defense $(LIBS)
 
-# On indique ici que les .o dépendent aussi des .h dans src/
-src/map.o: src/map.c src/map.h
-	$(CC) $(CFLAGS) -c src/map.c -o src/map.o
-
-src/main.o: src/main.c src/map.h
-	$(CC) $(CFLAGS) -c src/main.c -o src/main.o
-
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-clean:
-	rm -f src/*.o tower_defense tower_defense.exe
+test_tower: tests/test_tower.c $(TOWER)
+	$(CC) -Wall -Wextra -Isrc tests/test_tower.c $(TOWER) -o test_tower -lm
+
+test_behavior: tests/test_behavior.c $(TOWER)
+	$(CC) -Wall -Wextra -Isrc tests/test_behavior.c $(TOWER) -o test_behavior -lm
+
+test_projectile: tests/test_projetile.c src/tower/projectile.c
+	$(CC) -Wall -Wextra -Isrc tests/test_projetile.c src/tower/projectile.c -o test_projectile -lm
 
 test_tir: tests/test_tir.c
 	$(CC) $(CFLAGS) tests/test_tir.c -o test_tir $(LIBS)
 
-test_tower: tests/test_tower.c src/tower/tower.c src/tower/projectile.c
-	$(CC) -Wall -Wextra -Isrc tests/test_tower.c src/tower/tower.c src/tower/projectile.c -o test_tower -lm
+test_sdl: tests/test_sdl.c $(TOWER)
+	$(CC) $(CFLAGS) tests/test_sdl.c $(TOWER) -o test_sdl $(LIBS)
 
-test_behavior: tests/test_behavior.c src/tower/tower.c src/tower/behavior.c src/tower/projectile.c
-	$(CC) -Wall -Wextra -Isrc tests/test_behavior.c src/tower/tower.c src/tower/behavior.c src/tower/projectile.c -o test_behavior -lm
+clean:
+	rm -f src/*.o src/*/*.o tower_defense tower_defense.exe test_* test_*.exe
+
+.PHONY: clean
