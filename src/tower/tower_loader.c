@@ -13,6 +13,7 @@ int tower_type_load(TowerType *type, const char *chemin) {
     // Valeurs par défaut, si une ligne manque dans le fichier
     snprintf(type->nom, sizeof(type->nom), "%s", "Sans nom");
     type->cout = 50;
+    type->cout_amelioration = -1;   // -1 = pas indiqué dans le fichier
     type->portee = 3.0f;
     type->degats = 10;
     type->cadence = 1.0f;
@@ -26,21 +27,33 @@ int tower_type_load(TowerType *type, const char *chemin) {
 
         valeur[strcspn(valeur, "\r\n")] = '\0';
 
-        if (strcmp(cle, "nom") == 0)
+        if (strcmp(cle, "nom") == 0){
             snprintf(type->nom, sizeof(type->nom), "%.31s", valeur);
-        else if (strcmp(cle, "cout") == 0)
+        }
+        else if (strcmp(cle, "cout") == 0){
             type->cout = atoi(valeur);
-        else if (strcmp(cle, "portee") == 0)
+        }
+        else if (strcmp(cle, "portee") == 0){
             type->portee = (float)atof(valeur);
-        else if (strcmp(cle, "degats") == 0)
+        }
+        else if (strcmp(cle, "degats") == 0){
             type->degats = atoi(valeur);
-        else if (strcmp(cle, "cadence") == 0)
+        }
+        else if (strcmp(cle, "cadence") == 0){
             type->cadence = (float)atof(valeur);
-        else if (strcmp(cle, "comportement") == 0)
+        }
+        else if (strcmp(cle, "comportement") == 0){
             type->behavior = behavior_from_name(valeur);
+        }
+        else if (strcmp(cle, "cout_amelioration") == 0){
+            type->cout_amelioration = atoi(valeur);
+        }
     }
 
     fclose(f);
+
+    if (type->cout_amelioration < 0)
+    type->cout_amelioration = type->cout;
 
     if (type->behavior == NULL)
         return 0;   // type de comportement inconnu ou absent : type invalide

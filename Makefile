@@ -40,3 +40,4 @@ clean:
 	rm -f src/*.o src/*/*.o tower_defense tower_defense.exe test_* test_*.exe
 
 .PHONY: clean
+

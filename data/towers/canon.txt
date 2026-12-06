@@ -1,5 +1,6 @@
 nom=Canon
 cout=50
+cout_amelioration=40
 portee=3
 degats=10
 cadence=1.0

@@ -1,5 +1,6 @@
 nom=Onde de choc
 cout=80
+cout_amelioration=60
 portee=2
 degats=5
 cadence=1.5

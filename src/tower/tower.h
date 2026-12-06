@@ -15,6 +15,7 @@ typedef struct {  // Pour les tours en fichier txt
     float portee;
     int degats;
     float cadence;
+    int cout_amelioration;   // prix pour passer du niveau 1 au niveau 2, il est fixe pour chaque tour
     TowerBehavior behavior;
 } TowerType;
 
@@ -24,12 +25,32 @@ struct Tower {
     int degats;
     float cadence;   // tirs par seconde
     float recharge;  // secondes avant le prochain tir
+    int niveau;      // niveau de la tour. 1, 2 ou 3
+    int investi;     // argent total dépensé pour cette tour (achat + améliorations) pour le prix de vente
     TowerBehavior behavior;
     const TowerType *type;   // pour retrouver le nom, le coût etc
 };
 
 void tower_init(Tower *t, int x, int y, const TowerType *type);
+
 void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis,
                   Projectile *projectiles, int nb_projectiles, float dt);
+
+#define NIVEAU_MAX 3
+
+// Prix pour passer au niveau suivant, ou -1 si la tour est déjà au maximum
+int tower_upgrade_cost(const Tower *t);
+
+// Monte le niveau de la tour
+void tower_upgrade(Tower *t);
+
+// Argent rendu au joueur si on vend la tour
+int tower_sell_value(const Tower *t);
+
+// Renvoie l'indice de la tour posée sur la case (x, y), ou -1 s'il n'y en a pas
+int tower_find(const Tower *tours, int nb_tours, int x, int y);
+
+// Retire la tour d'indice i du tableau
+void tower_remove(Tower *tours, int *nb_tours, int i);
 
 #endif
