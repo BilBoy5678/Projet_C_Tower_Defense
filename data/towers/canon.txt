@@ -1,0 +1,6 @@
+nom=Canon
+cout=50
+portee=3
+degats=10
+cadence=1.0
+comportement=cible

@@ -2,14 +2,15 @@
 #include <math.h>
 #include "tower/tower.h"
 
-void tower_init(Tower *t, int x, int y, TowerBehavior behavior) {
+void tower_init(Tower *t, int x, int y, const TowerType *type) {
     t->x = x;
     t->y = y;
-    t->portee = 3.0f;
-    t->degats = 10;
-    t->cadence = 1.0f;
+    t->type = type;
+    t->portee = type->portee;
+    t->degats = type->degats;
+    t->cadence = type->cadence;
+    t->behavior = type->behavior;
     t->recharge = 0.0f;
-    t->behavior = behavior;
 }
 
 void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis,

@@ -1,0 +1,6 @@
+nom=Onde de choc
+cout=80
+portee=2
+degats=5
+cadence=1.5
+comportement=zone

@@ -33,6 +33,9 @@ test_tir: tests/test_tir.c
 test_sdl: tests/test_sdl.c $(TOWER)
 	$(CC) $(CFLAGS) tests/test_sdl.c $(TOWER) -o test_sdl $(LIBS)
 
+test_loader: tests/test_loader.c src/tower/tower_loader.c $(TOWER)
+	$(CC) -Wall -Wextra -Isrc tests/test_loader.c src/tower/tower_loader.c $(TOWER) -o test_loader -lm
+
 clean:
 	rm -f src/*.o src/*/*.o tower_defense tower_defense.exe test_* test_*.exe
 

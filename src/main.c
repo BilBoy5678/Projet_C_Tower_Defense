@@ -7,12 +7,14 @@
 #include "tower/tower.h"
 #include "tower/behavior.h"
 #include "tower/projectile.h"
+#include "tower/tower_loader.h"
 
 #define LARGEUR 800
 #define HAUTEUR 600
 #define MAX_TOURELLES 50
 #define PRIX_TOUR 50
 #define RECOMPENSE_ENNEMI 25
+#define MAX_TYPES 10
 
 int main(int argc, char *argv[]) {
     (void)argc;
@@ -33,6 +35,15 @@ int main(int argc, char *argv[]) {
 
     Game jeu;
     game_init(&jeu, 100, 10);   // 100 d'argent, 10 vies
+
+    TowerType types[MAX_TYPES];
+    int nb_types = tower_types_load_all(types, MAX_TYPES, "data/towers");
+    if (nb_types == 0) {
+        printf("Aucune tour chargee : verifier le dossier data/towers\n");
+        SDL_Quit();
+        return 1;
+    }
+    int choix = 0;   // type de tour sélectionné
 
     Tower tourelles[MAX_TOURELLES];
     int nb_tourelles = 0;
@@ -67,9 +78,9 @@ int main(int argc, char *argv[]) {
 
                 // On vérifie la case et la place libre AVANT de payer
                 if (map_can_build(&ma_carte, gx, gy) && nb_tourelles < MAX_TOURELLES
-                    && game_payer(&jeu, PRIX_TOUR)) {
+                    && game_payer(&jeu, types[choix].cout)) {
                     map_place_turret(&ma_carte, gx, gy);
-                    tower_init(&tourelles[nb_tourelles], gx, gy, behavior_target);
+                    tower_init(&tourelles[nb_tourelles], gx, gy, &types[choix]);
                     nb_tourelles++;
                 }
             }

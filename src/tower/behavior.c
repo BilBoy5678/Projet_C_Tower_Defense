@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <math.h>
 #include "tower/behavior.h"
+#include <string.h>
 
 // Renvoie l'ennemi vivant le plus proche à portée, ou NULL s'il n'y en a pas
 static Enemy *find_target(Tower *t, Enemy *ennemis, int nb_ennemis) {
@@ -25,6 +26,18 @@ static Enemy *find_target(Tower *t, Enemy *ennemis, int nb_ennemis) {
     }
     return cible;
 }
+
+TowerBehavior behavior_from_name(const char *nom){ // renvoie le type de cible de la tour
+    
+    if (strcmp(nom,"cible") == 0){
+        return behavior_target;
+    }
+    if (strcmp(nom,"zone") == 0){
+        return behavior_area;
+    }
+    return NULL; // si un nom inconnu pour type de ciblen
+} 
+
 
 //Tire sur l'ennemie le plus proche, tire unique, 1 = cible à porté et attaqué, 0 = aucune cible à porté,
 int behavior_target(Tower *t, Enemy *ennemis, int nb_ennemis, 
