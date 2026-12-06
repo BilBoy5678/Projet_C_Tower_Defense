@@ -11,7 +11,7 @@ void tower_init(Tower *t, int x, int y, const TowerType *type) {
     t->cadence = type->cadence;
     t->behavior = type->behavior;
     t->niveau = 1;
-    t->investi = type->cout;   // la tour a coûté son prix d'achat
+    t->investi = 0; // compte l'argent dépensé dans les améliorations
     t->recharge = 0.0f;
 }
 
@@ -33,29 +33,42 @@ int tower_upgrade_cost(Tower *t){
         return -1;
     }
 
-    t->investi += tower_upgrade_cost(t);
-    t->niveau++;
+    return t->type->cout_amelioration * t->niveau;
 
-    t->degats = (int)(t->degats *(1.0f + 0.5f * (t->niveau - 1))); // +50% DGT
-    t->portee = t->type->portee 0.5f * (t->niveau -1); // +0.5 cases
 }
 
 // Passe la tour au niveau suivant (le paiement est fait avant, par l'appelant)
 void tower_upgrade(Tower *t){
+    if (t->niveau >= NIVEAU_MAX){
+        return;
+    }
 
+    t->investi += tower_upgrade_cost(t);
+    t->niveau++;
+
+    t->degats = (int)(t->degats *(1.0f + 0.5f * (t->niveau - 1))); // +50% DGT
+    t->portee = t->type->portee + 0.5f * (t->niveau - 1); // +0.5 cases
 }
 
 // Argent rendu au joueur si on vend la tour
 int tower_sell_value(const Tower *t){
-
+    return (int)(t->investi * 0.5f + t->type->cout * 0.6f);
 }
 
 // Renvoie l'indice de la tour posée sur la case (x, y), ou -1 s'il n'y en a pas
-int tower_find(const Tower *tours, int nb_tours, int x, int y){
-
+int tower_find(const Tower *tours, int nb_tours, int x, int y) {
+    for (int i = 0; i < nb_tours; i++) {
+        if (tours[i].x == x && tours[i].y == y)
+            return i;   // une tour à été trouvée sur cette case
+    }
+    return -1;   // aucune tour sur cette case
 }
 
 // Retire la tour d'indice i du tableau
-void tower_remove(Tower *tours, int *nb_tours, int i){
+void tower_remove(Tower *tours, int *nb_tours, int i) {
+    if (i < 0 || i >= *nb_tours)
+        return;   // indice invalide : rien à retirer
 
+    tours[i] = tours[*nb_tours - 1];   // la dernière tour prend la place de celle retirée
+    (*nb_tours)--;                     // il y a une tour de moins
 }
