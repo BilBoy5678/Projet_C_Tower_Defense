@@ -15,8 +15,7 @@ void tower_init(Tower *t, int x, int y, const TowerType *type) {
     t->recharge = 0.0f;
 }
 
-void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis,
-                  Projectile *projectiles, int nb_projectiles, float dt) {
+void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projectiles, int nb_projectiles, float dt) {
     t->recharge -= dt;
     if (t->recharge > 0)
         return;
@@ -28,7 +27,7 @@ void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis,
 }
 
 // Prix pour passer au niveau suivant, ou -1 si la tour est déjà au maximum
-int tower_upgrade_cost(Tower *t){
+int tower_upgrade_cost(const Tower *t){
     if (t->niveau >= NIVEAU_MAX){
         return -1;
     }

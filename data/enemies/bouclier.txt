@@ -1,0 +1,6 @@
+nom=Bouclier
+pv=30
+vitesse=1.2
+bouclier=8
+recompense=20
+couleur=180 180 200

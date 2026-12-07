@@ -1,0 +1,6 @@
+nom=Basique
+pv=30
+vitesse=1.5
+bouclier=0
+recompense=10
+couleur=200 50 50

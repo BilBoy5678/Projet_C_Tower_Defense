@@ -1,0 +1,6 @@
+nom=Rapide
+pv=15
+vitesse=3.0
+bouclier=0
+recompense=10
+couleur=240 200 40

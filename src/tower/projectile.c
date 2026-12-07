@@ -36,11 +36,8 @@ void projectile_update(Projectile *projectiles, int nb_max, float dt){
             distance = sqrtf(dx * dx + dy * dy);
 
             if (distance < 0.2f){
-                projectiles[i].cible->pv -= projectiles[i].degats;
+                enemy_take_damage(projectiles[i].cible, projectiles[i].degats);
                 projectiles[i].actif = 0;
-                if (projectiles[i].cible->pv <= 0) {
-                    projectiles[i].cible->vivant = 0;
-                }
             }
             else{
                 projectiles[i].x += dx / distance * projectiles[i].vitesse *dt;

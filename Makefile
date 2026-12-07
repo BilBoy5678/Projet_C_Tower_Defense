@@ -10,7 +10,7 @@ endif
 
 SRC = $(wildcard src/*.c) $(wildcard src/*/*.c)
 OBJ = $(SRC:.c=.o)
-TOWER = src/tower/tower.c src/tower/behavior.c src/tower/projectile.c
+TOWER = src/tower/tower.c src/tower/behavior.c src/tower/projectile.c src/map/enemy.c
 
 tower_defense: $(OBJ)
 	$(CC) $(OBJ) -o tower_defense $(LIBS)
@@ -30,11 +30,14 @@ test_projectile: tests/test_projetile.c src/tower/projectile.c
 test_tir: tests/test_tir.c
 	$(CC) $(CFLAGS) tests/test_tir.c -o test_tir $(LIBS)
 
-test_sdl: tests/test_sdl.c $(TOWER)
-	$(CC) $(CFLAGS) tests/test_sdl.c $(TOWER) -o test_sdl $(LIBS)
+test_sdl: tests/test_sdl.c src/tower/tower_loader.c src/map/enemy_loader.c $(TOWER)
+	$(CC) $(CFLAGS) tests/test_sdl.c src/tower/tower_loader.c src/map/enemy_loader.c $(TOWER) -o test_sdl $(LIBS)
 
 test_loader: tests/test_loader.c src/tower/tower_loader.c $(TOWER)
 	$(CC) -Wall -Wextra -Isrc tests/test_loader.c src/tower/tower_loader.c $(TOWER) -o test_loader -lm
+
+test_enemy: tests/test_enemy.c src/map/enemy.c
+	$(CC) -Wall -Wextra -Isrc tests/test_enemy.c src/map/enemy.c -o test_enemy
 
 clean:
 	rm -f src/*.o src/*/*.o tower_defense tower_defense.exe test_* test_*.exe

@@ -1,0 +1,6 @@
+nom=Tank
+pv=120
+vitesse=0.8
+bouclier=0
+recompense=25
+couleur=120 70 40

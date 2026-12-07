@@ -5,7 +5,7 @@
 #include "tower/behavior.h"
 #include <string.h>
 
-// Renvoie l'ennemi vivant le plus proche à portée, ou NULL s'il n'y en a pas
+// Renvoie l'ennemi vivant le plus proche à portée, ou NULL s'il n'y en a pas, principalement pour la tour target
 static Enemy *find_target(Tower *t, Enemy *ennemis, int nb_ennemis) {
     Enemy *cible = NULL;
     float plus_proche = t->portee;
@@ -35,13 +35,15 @@ TowerBehavior behavior_from_name(const char *nom){ // renvoie le type de cible d
     if (strcmp(nom,"zone") == 0){
         return behavior_area;
     }
+    if (strcmp(nom,"ralenti") == 0){
+        return behavior_slow;
+    }
     return NULL; // si un nom inconnu pour type de ciblen
 } 
 
 
 //Tire sur l'ennemie le plus proche, tire unique, 1 = cible à porté et attaqué, 0 = aucune cible à porté,
-int behavior_target(Tower *t, Enemy *ennemis, int nb_ennemis, 
-    Projectile *projectiles, int nb_projectiles){
+int behavior_target(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projectiles, int nb_projectiles){
         
     Enemy *cible = find_target(t, ennemis, nb_ennemis);
     if (cible == NULL) {
@@ -53,8 +55,7 @@ int behavior_target(Tower *t, Enemy *ennemis, int nb_ennemis,
 }
 
 //Fait un attaque de zone autour de lui
-int behavior_area(Tower *t, Enemy *ennemis, int nb_ennemis, 
-    Projectile *projectiles, int nb_projectiles){
+int behavior_area(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projectiles, int nb_projectiles){
 
     (void)projectiles;          //ces void servent à faire en sorte qu'il n'y ait pas de warning du compilateur vu qu'il ne sont pas utilisé
     (void)nb_projectiles;       //dans cette fonction
@@ -70,11 +71,31 @@ int behavior_area(Tower *t, Enemy *ennemis, int nb_ennemis,
         float distance = sqrtf(dx * dx + dy * dy);
 
         if (distance <= t->portee){
-            ennemis[i].pv -= t->degats;
-            if (ennemis[i].pv <= 0){
-                ennemis[i].pv = 0;
-                ennemis[i].vivant = 0;
-            } 
+            enemy_take_damage(&ennemis[i], t->degats);
+            touche = 1;
+        }
+    }
+    return touche;
+}
+
+// Ralentit tous les ennemis à portée pendant DUREE_RALENTI secondes, sans leur faire de dégâts. zone en cercle comme area
+int behavior_slow(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projectiles, int nb_projectiles) {
+
+    (void)projectiles;      // pas de projectile pour ce comportement
+    (void)nb_projectiles;
+
+    int touche = 0;   // passe à 1 dès qu'un ennemi est ralenti
+
+    for (int i = 0; i < nb_ennemis; i++) {
+        if (!ennemis[i].vivant)
+            continue;
+
+        float dx = ennemis[i].x - t->x;
+        float dy = ennemis[i].y - t->y;
+        float distance = sqrtf(dx * dx + dy * dy);
+
+        if (distance <= t->portee) {
+            ennemis[i].ralenti = DUREE_RALENTI;   // on relance le compte à rebours
             touche = 1;
         }
     }

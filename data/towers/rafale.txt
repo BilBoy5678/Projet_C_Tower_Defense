@@ -1,0 +1,7 @@
+nom=Rafale
+cout=40
+cout_amelioration=45
+portee=3
+degats=2
+cadence=3.0
+comportement=cible

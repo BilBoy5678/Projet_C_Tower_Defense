@@ -1,0 +1,7 @@
+nom=Glace
+cout=60
+cout_amelioration=40
+portee=2.5
+degats=0
+cadence=0.45
+comportement=ralenti
