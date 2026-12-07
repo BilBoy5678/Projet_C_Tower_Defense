@@ -28,7 +28,7 @@ void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis,
 }
 
 // Prix pour passer au niveau suivant, ou -1 si la tour est déjà au maximum
-int tower_upgrade_cost(Tower *t){
+int tower_upgrade_cost(const Tower *t){
     if (t->niveau >= NIVEAU_MAX){
         return -1;
     }
