@@ -1,6 +1,6 @@
 # Niveau 2 : serpent a couloirs de 2 cases, un seul couloir doit rester ouvert.
 nom=Serpent
-argent=200
+argent=205
 vies=8
 depart=5
 vague=Basique 8 1.0
