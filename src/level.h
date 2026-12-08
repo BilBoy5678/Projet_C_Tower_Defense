@@ -6,7 +6,7 @@
 
 #define MAX_VAGUES 30
 #define MAX_GROUPES 8
-#define DELAI_PREMIERE_VAGUE 10.0f   // secondes pour poser des tours avant la 1re vague
+#define DELAI_PREMIERE_VAGUE 10.0f   // délai par défaut avant la 1re vague (réglable par niveau avec depart=)
 #define DELAI_ENTRE_VAGUES 8.0f      // secondes entre deux vagues
 
 // Un groupe d'ennemis : "nombre" ennemis du type "type", un toutes les "intervalle" secondes
@@ -27,6 +27,7 @@ typedef struct {
     char nom[32];
     int argent;          // argent de départ
     int vies;            // vies de départ
+    float delai_depart;  // secondes avant la 1re vague (temps pour lire et poser des tours)
     Wave vagues[MAX_VAGUES];
     int nb_vagues;
     Map carte;

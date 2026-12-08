@@ -118,6 +118,7 @@ int level_load(Level *level, const char *chemin) {
     snprintf(level->nom, sizeof(level->nom), "%s", "Sans nom");
     level->argent = 100;
     level->vies = 10;
+    level->delai_depart = DELAI_PREMIERE_VAGUE;
 
     int carte_lue = 0;
     int no_ligne = 0;
@@ -155,6 +156,8 @@ int level_load(Level *level, const char *chemin) {
             level->argent = atoi(valeur);
         } else if (strcmp(cle, "vies") == 0) {
             level->vies = atoi(valeur);
+        } else if (strcmp(cle, "depart") == 0) {
+            level->delai_depart = (float)atof(valeur);
         } else if (strcmp(cle, "vague") == 0) {
             if (level->nb_vagues >= MAX_VAGUES) {
                 fprintf(stderr, "level: %s ligne %d: trop de vagues (max %d)\n", chemin, no_ligne, MAX_VAGUES);
@@ -180,8 +183,8 @@ int level_load(Level *level, const char *chemin) {
         fprintf(stderr, "level: %s: aucune vague definie\n", chemin);
         return 0;
     }
-    if (level->vies <= 0 || level->argent < 0) {
-        fprintf(stderr, "level: %s: argent ou vies invalide\n", chemin);
+    if (level->vies <= 0 || level->argent < 0 || level->delai_depart < 0.0f || level->delai_depart > 300.0f) {
+        fprintf(stderr, "level: %s: argent, vies ou depart invalide\n", chemin);
         return 0;
     }
 
@@ -220,7 +223,7 @@ void wave_init(WaveState *w, const Level *level) {
     w->vague = 0;
     w->groupe = 0;
     w->restant = level->vagues[0].groupes[0].nombre;
-    w->delai = DELAI_PREMIERE_VAGUE;
+    w->delai = level->delai_depart;
     w->en_pause = 1;
     w->terminee = 0;
 }

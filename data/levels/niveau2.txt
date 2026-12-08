@@ -2,14 +2,15 @@
 nom=Serpent
 argent=250
 vies=8
-vague=Basique 12 0.8
-vague=Rapide 14 0.5
-vague=Basique 10 0.7 Bouclier 8 1.0
-vague=Tank 6 1.6 Rapide 10 0.5
-vague=Bouclier 14 0.8 Tank 5 1.8
-vague=Rapide 20 0.35 Basique 14 0.5
-vague=Tank 12 1.1 Bouclier 16 0.6
-vague=Tank 18 0.9 Bouclier 20 0.5 Rapide 25 0.25
+depart=5
+vague=Basique 8 1.0
+vague=Rapide 10 0.6
+vague=Basique 8 0.8 Bouclier 6 1.2
+vague=Tank 4 2.2 Rapide 8 0.5
+vague=Bouclier 10 1.0 Tank 3 2.5
+vague=Rapide 15 0.4 Basique 10 0.6
+vague=Tank 6 1.8 Bouclier 10 0.9
+vague=Tank 8 1.5 Bouclier 12 0.8 Rapide 15 0.4
 carte
 S...............
 ................

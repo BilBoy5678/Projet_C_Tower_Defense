@@ -26,6 +26,7 @@ int main(void) {
     Level niveau2;
     verifie(level_load(&niveau2, "data/levels/niveau2.txt"), "niveau 2 charge");
     verifie(level_check_types(&niveau2, etypes, nb_etypes), "niveau 2 : ennemis des vagues connus");
+    verifie(niveau.delai_depart == 10.0f && niveau2.delai_depart == 5.0f, "delai avant la 1re vague : 10 s (niveau 1), 5 s (niveau 2)");
     verifie(!level_load(&niveau2, "data/levels/inexistant.txt"), "fichier absent refuse");
 
     // --- chemin ---
