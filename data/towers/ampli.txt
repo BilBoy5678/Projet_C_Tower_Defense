@@ -1,0 +1,8 @@
+nom=Amplificateur
+cout=70
+cout_amelioration=50
+portee=2
+degats=0
+cadence=1.0
+comportement=ampli
+aura=0.3

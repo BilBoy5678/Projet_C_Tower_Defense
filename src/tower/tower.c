@@ -13,6 +13,7 @@ void tower_init(Tower *t, int x, int y, const TowerType *type) {
     t->niveau = 1;
     t->investi = 0; // compte l'argent dépensé dans les améliorations
     t->recharge = 0.0f;
+    t->bonus = 0.0f;
     orb_init(&t->orbe);
 }
 
@@ -71,4 +72,31 @@ void tower_remove(Tower *tours, int *nb_tours, int i) {
 
     tours[i] = tours[*nb_tours - 1];   // la dernière tour prend la place de celle retirée
     (*nb_tours)--;                     // il y a une tour de moins
+}
+
+int tower_damage(const Tower *t) {
+    int degats = orb_modify_damage(&t->orbe, t->degats);    // bonus de l'orbe
+    return (int)(degats * (1.0f + t->bonus) + 0.5f);        // bonus de l'amplificateur, arrondi au plus proche
+}
+
+void tower_apply_auras(Tower *tours, int nb_tours) {
+    for (int i = 0; i < nb_tours; i++)
+        tours[i].bonus = 0.0f;   // on repart de zéro à chaque image
+
+    for (int i = 0; i < nb_tours; i++) {
+        float aura = tours[i].type->aura * tours[i].niveau;   // +30 %, +60 %, +90 % selon le niveau
+        if (aura <= 0.0f)
+            continue;            // ce n'est pas un amplificateur
+
+        for (int j = 0; j < nb_tours; j++) {
+            if (j == i)
+                continue;        // un amplificateur ne s'amplifie pas lui-même
+
+            float dx = (float)(tours[j].x - tours[i].x);
+            float dy = (float)(tours[j].y - tours[i].y);
+            // on garde le plus fort bonus : deux amplificateurs ne s'additionnent pas
+            if (sqrtf(dx * dx + dy * dy) <= tours[i].portee && aura > tours[j].bonus)
+                tours[j].bonus = aura;
+        }
+    }
 }

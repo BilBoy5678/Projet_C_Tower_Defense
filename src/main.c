@@ -422,8 +422,9 @@ static void dessiner_hud(SDL_Surface *ecran, const Partie *p, const TowerType *t
         int cout = tower_upgrade_cost(t);
         if (cout >= 0)
             snprintf(amelio, sizeof(amelio), "%d", cout);
+        int degats_reels = orb_modify_damage(&t->orbe, t->degats);   // dégâts avec le bonus de l'orbe
         snprintf(buf, sizeof(buf), "%s niv %d/%d | degats %d | portee %.1f | orbe: %s | U: ameliorer %s | V: vendre +%d",
-                 t->type->nom, t->niveau, NIVEAU_MAX, t->degats, t->portee, orbe, amelio, tower_sell_value(t));
+                 t->type->nom, t->niveau, NIVEAU_MAX, degats_reels, t->portee, orbe, amelio, tower_sell_value(t));
         texte(ecran, 8, y0 + 46, buf, 255, 230, 120);
     } else {
         texte(ecran, 8, y0 + 46,

@@ -38,14 +38,20 @@ int orb_modify_damage(const Orb *o, int degats) {
 }
 
 int orb_on_hit(const Orb *o, Enemy *e) {
-    if (e->vivant != 1){
-        return 0;           // pas d'effet sur un ennemie qui est déjà mort
-    }
+    // Dégâts de brûlure par seconde selon le niveau de l'orbe (case 0 = pas d'orbe)
+    static const float dps_brulure[NIVEAU_MAX_ORBE + 1] = { 0.0f, 2.0f, 3.0f, 4.0f };
+
+    if (e->vivant != 1)
+        return 0;   // pas d'effet sur un ennemi déjà mort
 
     if (o->type == ORB_BRISE_BOUCLIER) {
         e->bouclier -= BRISE_PAR_NIVEAU * o->niveau;
         if (e->bouclier < 0)
             e->bouclier = 0;
+    }
+    else if (o->type == ORB_BRULURE) {
+        e->brulure = DUREE_BRULURE;               // on relance la brûlure
+        e->brulure_dps = dps_brulure[o->niveau];  // 2, 3 ou 4 PV par seconde
     }
     return 1;
 }
@@ -62,6 +68,7 @@ const char *orb_name(OrbType type) {
     switch (type) {
         case ORB_PUISSANCE:      return "Puissance";
         case ORB_BRISE_BOUCLIER: return "Brise-bouclier";
+        case ORB_BRULURE:        return "Brûlure";
         default:                 return "Aucune";
     }
 }

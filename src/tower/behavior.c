@@ -38,6 +38,9 @@ TowerBehavior behavior_from_name(const char *nom){ // renvoie le type de cible d
     if (strcmp(nom,"ralenti") == 0){
         return behavior_slow;
     }
+        if (strcmp(nom,"ampli") == 0){
+        return behavior_amplify;
+    }
     return NULL; // si un nom inconnu pour type de ciblen
 } 
 
@@ -50,7 +53,7 @@ int behavior_target(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projec
         return 0;   //Pas d'ennemies à proximité
     }
 
-    int degats = orb_modify_damage(&t->orbe, t->degats);   // dégâts modifiés par l'orbe de la tour
+    int degats = tower_damage(t);   // base + orbe + amplificateur
 
     return projectile_spawn(projectiles, nb_projectiles, t->x, t->y, degats, cible, &t->orbe);
 }
@@ -73,7 +76,7 @@ int behavior_area(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projecti
 
         if (distance <= t->portee){
             orb_on_hit(&t->orbe, &ennemis[i]);
-            enemy_take_damage(&ennemis[i], orb_modify_damage(&t->orbe, t->degats));
+            enemy_take_damage(&ennemis[i], tower_damage(t));
             touche = 1;
         }
     }
@@ -102,4 +105,14 @@ int behavior_slow(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projecti
         }
     }
     return touche;
+}
+
+// L'amplificateur n'attaque pas : son effet passe par tower_apply_auras
+int behavior_amplify(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projectiles, int nb_projectiles) {
+    (void)t;
+    (void)ennemis;
+    (void)nb_ennemis;
+    (void)projectiles;
+    (void)nb_projectiles;
+    return 0;
 }

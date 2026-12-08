@@ -7,13 +7,15 @@
 #define TAUX_DROP_ORBE 10          // % de chance de gagner une orbe en tuant un ennemi
 #define BONUS_PUISSANCE 0.25f       // +50 % de dégâts par niveau (orbe de Puissance)
 #define BRISE_PAR_NIVEAU 1         // points de bouclier retirés par niveau (Brise-bouclier)
+#define DUREE_BRULURE 2.0f         // secondes de brûlure après un coup
 
 // ... l'enum, la structure Orb et les fonctions viendront ici
 typedef enum {
     ORB_AUCUNE,            // 0 : pas d'orbe
     ORB_PUISSANCE,         // 1 : augmente les dégâts de la tour
     ORB_BRISE_BOUCLIER,    // 2 : augmente les dégâts contre les ennemis avec bouclier
-    NB_TYPES_ORBE          // 3 : donne le nombre de valeurs
+    ORB_BRULURE,           // 3 : dégâts sur la durée
+    NB_TYPES_ORBE          // 4 : toujours en dernier
 } OrbType;
 
 typedef struct {

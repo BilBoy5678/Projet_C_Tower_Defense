@@ -22,6 +22,9 @@ typedef struct {
     float vitesse;           // en cases par seconde
     float ralenti;           // secondes de ralentissement restantes (0 = pas ralenti)
     int bouclier;            // coups encore absorbés par le bouclier
+    float brulure;           // secondes de brûlure restantes (0 = ne brûle pas)
+    float brulure_dps;       // dégâts de brûlure par seconde
+    float brulure_cumul;     // fractions de PV accumulées, pas encore retirées
     const EnemyType *type;   // pour retrouver le nom, la récompense, la couleur
 } Enemy;
 
@@ -30,5 +33,8 @@ void enemy_init(Enemy *e, float x, float y, const EnemyType *type);
 
 // Inflige des dégâts à un ennemi en tenant compte de son bouclier
 void enemy_take_damage(Enemy *e, int degats);
+
+// Applique les effets qui durent dans le temps (brûlure), à appeler à chaque image
+void enemy_update_effects(Enemy *e, float dt);
 
 #endif

@@ -17,6 +17,7 @@ int tower_type_load(TowerType *type, const char *chemin) {
     type->portee = 3.0f;
     type->degats = 10;
     type->cadence = 1.0f;
+    type->aura = 0.0f;
     type->behavior = NULL;
 
     char ligne[128];
@@ -44,6 +45,9 @@ int tower_type_load(TowerType *type, const char *chemin) {
         }
         else if (strcmp(cle, "comportement") == 0){
             type->behavior = behavior_from_name(valeur);
+        }
+        else if (strcmp(cle, "aura") == 0){
+            type->aura = (float)atof(valeur);
         }
         else if (strcmp(cle, "cout_amelioration") == 0){
             type->cout_amelioration = atoi(valeur);

@@ -12,6 +12,9 @@ void enemy_init(Enemy *e, float x, float y, const EnemyType *type) {
     e->vitesse = type->vitesse;
     e->ralenti = 0.0f;
     e->bouclier = type->bouclier;
+    e->brulure = 0.0f;
+    e->brulure_dps = 0.0f;
+    e->brulure_cumul = 0.0f;
 }
 
 void enemy_take_damage(Enemy *e, int degats) {
@@ -31,5 +34,28 @@ void enemy_take_damage(Enemy *e, int degats) {
     e->pv -= degats;
     if (e->pv <= 0) {
         e->vivant = 0;
+    }
+}
+
+void enemy_update_effects(Enemy *e, float dt) {
+    if (!e->vivant || e->brulure <= 0.0f)
+        return;
+
+    e->brulure -= dt;
+    e->brulure_cumul += e->brulure_dps * dt;   // on accumule les fractions de PV
+
+    int degats = (int)e->brulure_cumul;        // dès qu'on atteint 1 PV ou plus, on les retire
+    if (degats > 0) {
+        e->brulure_cumul -= degats;
+        e->pv -= degats;                       // la brûlure ignore le bouclier
+        if (e->pv <= 0) {
+            e->pv = 0;
+            e->vivant = 0;
+        }
+    }
+
+    if (e->brulure <= 0.0f) {                  // fin de la brûlure
+        e->brulure = 0.0f;
+        e->brulure_cumul = 0.0f;
     }
 }

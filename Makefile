@@ -11,7 +11,7 @@ endif
 
 SRC = $(wildcard src/*.c) $(wildcard src/*/*.c)
 OBJ = $(SRC:.c=.o)
-TOWER = src/tower/tower.c src/tower/behavior.c src/tower/projectile.c src/map/enemy.c
+TOWER = src/tower/tower.c src/tower/behavior.c src/tower/projectile.c src/tower/orb.c src/map/enemy.c
 
 -include $(OBJ:.o=.d)
 
@@ -44,6 +44,9 @@ test_map: tests/test_map.c src/pathfinding.c src/level.c src/map/enemy.c src/map
 
 test_enemy: tests/test_enemy.c src/map/enemy.c
 	$(CC) -Wall -Wextra -Isrc tests/test_enemy.c src/map/enemy.c -o test_enemy
+
+test_bonus: tests/test_bonus.c $(TOWER)
+	$(CC) -Wall -Wextra -Isrc tests/test_bonus.c $(TOWER) -o test_bonus -lm
 
 clean:
 	rm -f src/*.o src/*/*.o src/*.d src/*/*.d tower_defense tower_defense.exe test_* test_*.exe

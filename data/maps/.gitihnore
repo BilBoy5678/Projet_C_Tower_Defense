@@ -1,0 +1,2 @@
+clean:
+	rm -f src/*.o src/*/*.o src/*.d src/*/*.d tower_defense tower_defense.exe test_* test_*.exe
