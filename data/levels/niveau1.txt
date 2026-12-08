@@ -1,14 +1,14 @@
-# Niveau 1 : terrain presque libre, c'est au joueur de creer le labyrinthe.
+# Niveau 1 : terrain presque libre, c est au joueur de creer le labyrinthe.
 # vague=Type nombre intervalle [Type nombre intervalle ...]
 nom=Prairie
-argent=120
+argent=250
 vies=10
-vague=Basique 6 1.2
-vague=Basique 8 1.0
-vague=Basique 6 1.0 Rapide 6 0.6
-vague=Bouclier 6 1.3 Basique 6 0.8
-vague=Tank 3 2.5 Rapide 8 0.5
-vague=Tank 4 2.0 Bouclier 8 1.0 Rapide 8 0.5
+vague=Basique 5 1.5
+vague=Basique 7 1.2
+vague=Basique 6 1.0 Rapide 4 0.8
+vague=Bouclier 4 1.5 Basique 6 1.0
+vague=Tank 2 3.0 Rapide 6 0.7
+vague=Tank 3 2.5 Bouclier 6 1.2 Rapide 6 0.6
 carte
 ................
 ................
