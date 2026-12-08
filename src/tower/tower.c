@@ -13,6 +13,7 @@ void tower_init(Tower *t, int x, int y, const TowerType *type) {
     t->niveau = 1;
     t->investi = 0; // compte l'argent dépensé dans les améliorations
     t->recharge = 0.0f;
+    orb_init(&t->orbe);
 }
 
 void tower_update(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projectiles, int nb_projectiles, float dt) {

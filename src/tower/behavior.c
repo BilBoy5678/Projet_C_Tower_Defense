@@ -50,8 +50,9 @@ int behavior_target(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projec
         return 0;   //Pas d'ennemies à proximité
     }
 
-    return projectile_spawn(projectiles, nb_projectiles, t->x, t->y, t->degats, cible);
-    //La fonction renvoie 1 si le projéctile est créer, 0 si le tableau est plein
+    int degats = orb_modify_damage(&t->orbe, t->degats);   // dégâts modifiés par l'orbe de la tour
+
+    return projectile_spawn(projectiles, nb_projectiles, t->x, t->y, degats, cible, &t->orbe);
 }
 
 //Fait un attaque de zone autour de lui
@@ -71,7 +72,8 @@ int behavior_area(Tower *t, Enemy *ennemis, int nb_ennemis, Projectile *projecti
         float distance = sqrtf(dx * dx + dy * dy);
 
         if (distance <= t->portee){
-            enemy_take_damage(&ennemis[i], t->degats);
+            orb_on_hit(&t->orbe, &ennemis[i]);
+            enemy_take_damage(&ennemis[i], orb_modify_damage(&t->orbe, t->degats));
             touche = 1;
         }
     }

@@ -3,6 +3,7 @@
 
 #include "map/enemy.h"
 #include "tower/projectile.h"
+#include "tower/orb.h"
 
 typedef struct Tower Tower;
 
@@ -27,6 +28,7 @@ struct Tower {
     float recharge;  // secondes avant le prochain tir
     int niveau;      // niveau de la tour. 1, 2 ou 3
     int investi;     // argent total dépensé pour cette tour (achat + améliorations) pour le prix de vente
+    Orb orbe;   // orbe équipée
     TowerBehavior behavior;
     const TowerType *type;   // pour retrouver le nom, le coût etc
 };

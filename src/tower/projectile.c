@@ -5,7 +5,7 @@
 #include "tower/projectile.h"
 #include <math.h>
 
-int projectile_spawn(Projectile *projectiles, int nb_max, float x, float y , int degats, Enemy *cible){
+int projectile_spawn(Projectile *projectiles, int nb_max, float x, float y , int degats, Enemy *cible, const Orb *orbe){
     for (int i = 0; i < nb_max; i++) {
         if (!projectiles[i].actif) {
             projectiles[i].x = x;
@@ -14,6 +14,7 @@ int projectile_spawn(Projectile *projectiles, int nb_max, float x, float y , int
             projectiles[i].degats = degats;
             projectiles[i].cible = cible;
             projectiles[i].actif = 1;
+            projectiles[i].orbe = *orbe;
             return 1; // on a crée un projectile dans une case libre, on s'arrête
         }
     }
@@ -36,6 +37,7 @@ void projectile_update(Projectile *projectiles, int nb_max, float dt){
             distance = sqrtf(dx * dx + dy * dy);
 
             if (distance < 0.2f){
+                orb_on_hit(&projectiles[i].orbe, projectiles[i].cible);
                 enemy_take_damage(projectiles[i].cible, projectiles[i].degats);
                 projectiles[i].actif = 0;
             }

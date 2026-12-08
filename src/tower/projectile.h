@@ -3,6 +3,7 @@
 #define PROJECTILE_H
 
 #include "map/enemy.h"
+#include "tower/orb.h"
 
 #define MAX_PROJECTILES 100
 
@@ -12,11 +13,10 @@ typedef struct {
     int degats;
     Enemy *cible;
     int actif;
+    Orb orbe;
 } Projectile;
 
-int projectile_spawn(Projectile *projectiles, int nb_max,
-                     float x, float y, int degats, Enemy *cible);
-
+int projectile_spawn(Projectile *projectiles, int nb_max, float x, float y, int degats, Enemy *cible, const Orb *orbe);
 void projectile_update(Projectile *projectiles, int nb_max, float dt);
 
 #endif
