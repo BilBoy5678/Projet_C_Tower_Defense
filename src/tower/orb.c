@@ -68,7 +68,7 @@ const char *orb_name(OrbType type) {
     switch (type) {
         case ORB_PUISSANCE:      return "Puissance";
         case ORB_BRISE_BOUCLIER: return "Brise-bouclier";
-        case ORB_BRULURE:        return "Brûlure";
+        case ORB_BRULURE:        return "Brulure";
         default:                 return "Aucune";
     }
 }
