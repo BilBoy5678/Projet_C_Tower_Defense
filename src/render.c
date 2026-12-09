@@ -1,13 +1,15 @@
+//Ce fichier sert à dessiner toute la partie
+
 #include <stdio.h>
 #include <string.h>
 #include <SDL/SDL_gfxPrimitives.h>
 #include "render.h"
 #include "tower/behavior.h"
-
+// Pour convertir une position en case
 static int centre(float position){
     return (int)(position * TILE_SIZE + TILE_SIZE / 2);
 }
-
+// Affiche un texte au centre de l'écran
 static void texte_centre(SDL_Surface *ecran, int y, const char *texte, Uint8 r, Uint8 g, Uint8 b){
     int x = (LARGEUR - (int)strlen(texte) * 8) / 2;
     stringRGBA(ecran, x, y, texte, r, g, b, 255);
@@ -37,7 +39,7 @@ static void render_tours(SDL_Surface *ecran, const Partie *p){
         }
     }
 }
-
+// Fonction qui dessine les ennemis et leurs caractéristiques comme leurs vies ou leurs boucliers
 static void render_ennemis(SDL_Surface *ecran, const Partie *p){
     for (int i = 0; i < MAX_ENNEMIS; i++){
         const Enemy *e = &p->ennemis[i];
@@ -55,14 +57,14 @@ static void render_ennemis(SDL_Surface *ecran, const Partie *p){
         if (vie > 0) boxRGBA(ecran, x - 10, y - 17, x - 10 + vie, y - 14, 50, 200, 50, 255);
     }
 }
-
+// Dessine les projectiles actifs
 static void render_projectiles(SDL_Surface *ecran, const Partie *p){
     for (int i = 0; i < MAX_PROJECTILES; i++){
         if (p->projectiles[i].actif)
             filledCircleRGBA(ecran, centre(p->projectiles[i].x), centre(p->projectiles[i].y), 4, 255, 220, 50, 255);
     }
 }
-
+// Cela affiche toutes les informations de la partie
 static void render_hud(SDL_Surface *ecran, const Partie *p){
     char texte[160];
     boxRGBA(ecran, 0, HAUTEUR_CARTE, LARGEUR, HAUTEUR, 20, 20, 28, 255);
@@ -102,14 +104,14 @@ static void render_hud(SDL_Surface *ecran, const Partie *p){
              orb_name(p->orbe_choisie), p->orbes[p->orbe_choisie]);
     stringRGBA(ecran, 8, HAUTEUR_CARTE + 62, texte, 200, 200, 255, 255);
 }
-
+// Message temporaire 
 static void render_message(SDL_Surface *ecran, const Partie *p){
     if (p->message_duree <= 0.0f) return;
     int largeur = (int)strlen(p->message) * 8 + 12;
     boxRGBA(ecran, 4, 4, 4 + largeur, 24, 0, 0, 0, 190);
     stringRGBA(ecran, 10, 10, p->message, 255, 190, 80, 255);
 }
-
+// Ecran de victoire ou de défaite
 static void render_fin(SDL_Surface *ecran, const Partie *p){
     if (p->jeu.etat == ETAT_EN_COURS) return;
     boxRGBA(ecran, 0, 0, LARGEUR, HAUTEUR_CARTE, 0, 0, 0, 150);

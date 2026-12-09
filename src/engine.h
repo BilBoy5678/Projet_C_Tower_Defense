@@ -1,18 +1,19 @@
-#ifndef ENGINE_H
+// Cette page c'est le moteur du jeu, elle comporte les fonctions qui font avancer le jeu et la structure d'une partie.
+#ifndef ENGINE_H   
 #define ENGINE_H 
-
-#include "game.h"
-#include "level.h"
-#include "map.h"
+// Pour déclarer les types utilisés dans la structure. 
+#include "game.h" // argent, vies etc...
+#include "level.h" // niveau t vague d'ennemi
+#include "map.h" 
 #include "map/enemy.h"
 #include "tower/tower.h"
 #include "tower/projectile.h"
-
+// Taille max des tableaux
 #define MAX_ENNEMIS 100
 #define MAX_TOURS 50 
 #define MAX_TYPES 10
 
-typedef struct {
+typedef struct { // contient tout ce qu'on garde en èmoire pendant une partie 
     int nb_tours;
     DistField dist;
     Game jeu;
@@ -35,8 +36,8 @@ typedef struct {
     int type_choisi;
 } Partie;
 
-int partie_demarrer(Partie *p, int numero);
-void partie_mettre_a_jour(Partie *p, float dt);
-void partie_message(Partie *p, const char *texte);
+int partie_demarrer(Partie *p, int numero); // Pour charger un nouveau niveau
+void partie_mettre_a_jour(Partie *p, float dt); // Fait avancer le jeu d'une image
+void partie_message(Partie *p, const char *texte); // Ca permet d'afficher temporairement un message d'information pour le joueur
 
 #endif

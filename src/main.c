@@ -1,3 +1,5 @@
+// Cette page main sert de point d'entrée au jeu, c'est là qu'on charge les données et qu'on ouvre la fenêtre et qu'on lance la boucle du jeu
+
 #define SDL_MAIN_HANDLED
 #include <stdio.h>
 #include <stdlib.h>
@@ -38,13 +40,13 @@ int main(int argc, char *argv[]){
     int actif = 1;
     SDL_Event event;
     Uint32 avant = SDL_GetTicks();
-
+// C'est la boucle du jeu
     while (actif){
         Uint32 maintenant = SDL_GetTicks();
         float dt = (maintenant - avant) / 1000.0f;
         avant = maintenant;
         if (dt > DT_MAX) dt = DT_MAX;
-
+//Ce sont les actions du joueur
         while (SDL_PollEvent(&event)){
             if (event.type == SDL_QUIT){
                 actif = 0;
@@ -71,7 +73,7 @@ int main(int argc, char *argv[]){
             else if (event.type == SDL_KEYDOWN){
                 SDLKey touche = event.key.keysym.sym;
                 int en_cours = (partie.jeu.etat == ETAT_EN_COURS);
-
+// Pour séléctionner le type de tour en sélectionnant une touche
                 if (touche >= SDLK_1 && touche <= SDLK_9 && (int)(touche - SDLK_1) < partie.nb_types_tours){
                     partie.type_choisi = touche - SDLK_1;
                 }
@@ -84,7 +86,7 @@ int main(int argc, char *argv[]){
                     case SDLK_p: afficher_chemin = !afficher_chemin; break;
                     case SDLK_SPACE: if (en_cours) wave_skip_pause(&partie.vagues); break;
                     case SDLK_r: partie_demarrer(&partie, partie.numero_niveau); break;
-                    case SDLK_n:
+                    case SDLK_n:// On passe au niveau suivant seulement en cas de victoire
                         if (partie.jeu.etat == ETAT_VICTOIRE && !partie_demarrer(&partie, partie.numero_niveau + 1))
                             partie_message(&partie, "Dernier niveau termine !");
                         break;
@@ -92,7 +94,7 @@ int main(int argc, char *argv[]){
                 }
             }
         }
-
+// Mise à jour de la partie
         partie_mettre_a_jour(&partie, dt);
         render_partie(ecran, &partie, afficher_chemin);
         SDL_Flip(ecran);

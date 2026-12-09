@@ -1,18 +1,20 @@
+//Fichier qui contient toutes les fonctions du moteur du jeu, les niveaux, avancer le jeu
+
 #include <stdio.h>
 #include "engine.h"
-
+// Pour enregistrer un message qui s'affichera temporairement sur l'écran du joueur
 void partie_message(Partie *p, const char *texte){
     snprintf(p->message, sizeof(p->message), "%s", texte);
     p->message_duree = 3.0f;
 } 
 
-int partie_demarrer(Partie *p, int numero){
+int partie_demarrer(Partie *p, int numero){ // Cette fonction permet de charger a nouveau une partie, il remet la partie à zero. 
     char chemin[64];
     snprintf(chemin, sizeof(chemin), "data/levels/niveau%d.txt", numero);
 
-    if (!level_load(&p->niveau, chemin)) return 0;
+    if (!level_load(&p->niveau, chemin)) return 0; // on charge un nouveau niveau et on check si les ennemis du fichier existent.
     if (!level_check_types(&p->niveau, p->types_ennemis, p->nb_types_ennemis)) return 0;
-
+// Ce sont les paramètres du joueur et du jeu, argent, vies, chemin des ennemis etc... 
     game_init(&p->jeu, p->niveau.argent, p->niveau.vies);
     wave_init(&p->vagues, &p->niveau);
     path_compute(&p->niveau.carte, p->dist);
@@ -32,7 +34,7 @@ p->message_duree = 0;
 if (p->orbe_choisie == ORB_AUCUNE) p->orbe_choisie = ORB_PUISSANCE;
 return 1;
 }
-
+// fonction qui permet de faire avancer le jeu d'une image, qui est appelée environ 60 fois par seconde. 
 void partie_mettre_a_jour(Partie *p, float dt){
     p->message_duree -= dt;
     if (p->jeu.etat != ETAT_EN_COURS) return;
@@ -66,13 +68,13 @@ void partie_mettre_a_jour(Partie *p, float dt){
             }
         }
     }
-
+// 
     for (int i = 0; i < MAX_PROJECTILES; i++) {
         if (p->projectiles[i].actif && !p->projectiles[i].cible->vivant)
             p->projectiles[i].actif = 0;
     }
 
-    if (p->vagues.terminee) {
+    if (p->vagues.terminee) { // Pour la victoire, si on a réussi à garder des vies et que les ennemis soient tous éliminés et que toutes les vagues soient passées.
         int restants = 0;
         for (int i = 0; i < MAX_ENNEMIS; i++)
             restants += p->ennemis[i].vivant;
