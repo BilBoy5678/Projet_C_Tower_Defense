@@ -14,8 +14,10 @@
 #define DT_MAX 0.05f
 
 int main(int argc, char *argv[]){
-    (void)argc;
-    (void)argv;
+    int numero = 1;
+    if (argc > 1 && atoi(argv[1]) > 0)
+        numero = atoi(argv[1]);
+           
     srand((unsigned)time(NULL));
 
     static Partie partie;
@@ -26,8 +28,8 @@ int main(int argc, char *argv[]){
         printf("Erreur : dossier data/ introuvable (lancer depuis la racine du projet)\n");
         return 1;
     }
-    if (!partie_demarrer(&partie, 1)) return 1;
-
+    if (!partie_demarrer(&partie, numero)) return 1;
+    
     if (SDL_Init(SDL_INIT_VIDEO) != 0) return 1;
     SDL_Surface *ecran = SDL_SetVideoMode(LARGEUR, HAUTEUR, 32, SDL_HWSURFACE | SDL_DOUBLEBUF);
     if (ecran == NULL){

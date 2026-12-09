@@ -1,6 +1,3 @@
-// Test sans SDL : chargement des niveaux, BFS, refus du blocage, deplacement et vagues.
-// make test_map && ./test_map   (a lancer depuis la racine du projet)
-
 #include <stdio.h>
 #include <string.h>
 #include "level.h"
