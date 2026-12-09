@@ -1,7 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Isrc
 CFLAGS += $(shell sdl-config --cflags)
-CFLAGS += -MMD -MP
 
 ifeq ($(OS),Windows_NT)
     LIBS = -lmingw32 -lSDLmain -lSDL -lSDL_gfx -lm
@@ -13,7 +12,6 @@ SRC = $(wildcard src/*.c) $(wildcard src/*/*.c)
 OBJ = $(SRC:.c=.o)
 TOWER = src/tower/tower.c src/tower/behavior.c src/tower/projectile.c src/tower/orb.c src/map/enemy.c
 
--include $(OBJ:.o=.d)
 
 tower_defense: $(OBJ)
 	$(CC) $(OBJ) -o tower_defense $(LIBS)

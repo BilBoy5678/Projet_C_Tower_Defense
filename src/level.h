@@ -6,12 +6,12 @@
 
 #define MAX_VAGUES 30
 #define MAX_GROUPES 8
-#define DELAI_PREMIERE_VAGUE 10.0f   // délai par défaut avant la 1re vague (réglable par niveau avec depart=)
+#define DELAI_PREMIERE_VAGUE 10.0f   // délai par défaut avant la 1re vague 
 #define DELAI_ENTRE_VAGUES 8.0f      // secondes entre deux vagues
 
-// Un groupe d'ennemis : "nombre" ennemis du type "type", un toutes les "intervalle" secondes
+// Un groupe d'ennemis 
 typedef struct {
-    char type[32];       // nom de l'ennemi (champ nom= des fichiers de data/enemies)
+    char type[32];       
     int nombre;
     float intervalle;
 } WaveGroup;
@@ -27,7 +27,7 @@ typedef struct {
     char nom[32];
     int argent;          // argent de départ
     int vies;            // vies de départ
-    float delai_depart;  // secondes avant la 1re vague (temps pour lire et poser des tours)
+    float delai_depart;  // secondes avant la 1re vague
     Wave vagues[MAX_VAGUES];
     int nb_vagues;
     Map carte;
@@ -35,7 +35,7 @@ typedef struct {
 
 // État du déroulement des vagues pendant la partie
 typedef struct {
-    int vague;       // indice de la vague en cours (ou de la prochaine si en_pause)
+    int vague;       // indice de la vague en cours
     int groupe;      // groupe en cours dans la vague
     int restant;     // ennemis restant à faire apparaître dans ce groupe
     float delai;     // secondes avant la prochaine apparition

@@ -12,7 +12,7 @@ static int est_bloquee(const Map *map, int x, int y) {
     return map->grid[y][x] == TILE_WALL || map->grid[y][x] == TILE_TURRET;
 }
 
-// Case occupée par un ennemi : la case dont le centre est le plus proche
+// Case occupée par un ennemi 
 static void case_de(const Enemy *e, int *cx, int *cy) {
     *cx = (int)(e->x + 0.5f);
     *cy = (int)(e->y + 0.5f);
@@ -27,7 +27,7 @@ int path_compute(const Map *map, DistField dist) {
         for (int x = 0; x < MAP_WIDTH; x++)
             dist[y][x] = -1;
 
-    Cell file[MAP_WIDTH * MAP_HEIGHT];   // file du parcours en largeur
+    Cell file[MAP_WIDTH * MAP_HEIGHT];  
     int debut = 0, fin = 0;
 
     file[fin++] = map->exit;
@@ -42,7 +42,7 @@ int path_compute(const Map *map, DistField dist) {
                 continue;
             if (dist[ny][nx] != -1 || est_bloquee(map, nx, ny))
                 continue;
-            dist[ny][nx] = dist[c.y][c.x] + 1;   // une case plus loin de la sortie
+            dist[ny][nx] = dist[c.y][c.x] + 1; 
             file[fin].x = nx;
             file[fin].y = ny;
             fin++;
@@ -57,7 +57,7 @@ int map_try_place(Map *map, int x, int y, const Enemy *ennemis, int nb_ennemis, 
     if (map->grid[y][x] != TILE_EMPTY)
         return PLACE_INVALIDE;
 
-    // On pose la tour pour de bon, on teste, et on l'enlève si le chemin est coupé
+    
     map->grid[y][x] = TILE_TURRET;
 
     DistField test;
@@ -69,7 +69,7 @@ int map_try_place(Map *map, int x, int y, const Enemy *ennemis, int nb_ennemis, 
         int cx, cy;
         case_de(&ennemis[i], &cx, &cy);
         if ((cx == x && cy == y) || test[cy][cx] == -1)
-            ok = 0;   // la tour écraserait un ennemi, ou un ennemi n'aurait plus de chemin
+            ok = 0;  
     }
 
     if (!ok) {
@@ -84,7 +84,7 @@ int map_move_enemy(Enemy *e, float dt, DistField dist) {
     if (!e->vivant)
         return 0;
 
-    // Ralentissement posé par la tour de glace (behavior_slow) : on le décompte ici
+    // Ralentissement posé par la tour de glace (behavior_slow)
     float vitesse = e->vitesse;
     if (e->ralenti > 0.0f) {
         vitesse *= FACTEUR_RALENTI;
@@ -96,12 +96,12 @@ int map_move_enemy(Enemy *e, float dt, DistField dist) {
     int cx, cy;
     case_de(e, &cx, &cy);
 
-    if (dist[cy][cx] == 0) {   // l'ennemi est arrivé sur la sortie
-        e->vivant = 0;         // pv reste > 0 : "sorti", pas "tué"
+    if (dist[cy][cx] == 0) {   
+        e->vivant = 0;         
         return 1;
     }
     if (dist[cy][cx] < 0)
-        return 0;              // pas de chemin (ne devrait pas arriver : la pose est refusée avant)
+        return 0;              
 
     // Case voisine la plus proche de la sortie
     int bx = cx, by = cy, bd = dist[cy][cx];

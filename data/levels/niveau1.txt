@@ -1,5 +1,5 @@
-# Niveau 1 : terrain presque libre, c est au joueur de creer le labyrinthe.
-# vague=Type nombre intervalle [Type nombre intervalle ...]
+# Niveau 1 
+# vague=Type nombre intervalle 
 nom=Prairie
 argent=205
 vies=10

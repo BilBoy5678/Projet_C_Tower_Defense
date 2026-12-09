@@ -26,7 +26,7 @@ void map_render(const Map *map, SDL_Surface *ecran) {
                     couleur = SDL_MapRGB(ecran->format, 110, 110, 125);
                     break;
                 case TILE_TURRET:
-                    couleur = SDL_MapRGB(ecran->format, 60, 60, 70);   // la tour elle-même est dessinée par main.c
+                    couleur = SDL_MapRGB(ecran->format, 60, 60, 70);   
                     break;
                 case TILE_EMPTY:
                 default:
@@ -39,7 +39,7 @@ void map_render(const Map *map, SDL_Surface *ecran) {
     }
 }
 
-// Petits points blancs le long du chemin que suivent les ennemis en ce moment
+
 void map_render_path(const Map *map, const int dist[][MAP_WIDTH], SDL_Surface *ecran) {
     static const int DX[4] = { 1, -1, 0, 0 };
     static const int DY[4] = { 0, 0, 1, -1 };
@@ -77,7 +77,7 @@ void map_pixel_to_grid(int pixel_x, int pixel_y, int *grid_x, int *grid_y) {
     *grid_y = pixel_y / TILE_SIZE;
 }
 
-// Libère la case d'une tour vendue (l'appelant recalcule ensuite le chemin)
+// Libère la case d'une tour vendue 
 void map_remove_turret(Map *map, int grid_x, int grid_y) {
     if (grid_x < 0 || grid_x >= MAP_WIDTH || grid_y < 0 || grid_y >= MAP_HEIGHT)
         return;

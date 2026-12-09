@@ -1,4 +1,4 @@
-// Chargement des niveaux (format clé=valeur comme les fichiers de Billy) et gestion des vagues.
+// Chargement des niveaux et gestion des vagues.
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -128,7 +128,7 @@ int level_load(Level *level, const char *chemin) {
         no_ligne++;
         trim(ligne);
         if (ligne[0] == '\0' || ligne[0] == '#')
-            continue;   // ligne vide ou commentaire
+            continue;   
 
         if (strcmp(ligne, "carte") == 0) {
             if (!lire_carte(level, f, chemin, &no_ligne)) {
@@ -247,7 +247,7 @@ void wave_update(WaveState *w, const Level *level, float dt,
         while (i < nb_max && ennemis[i].vivant)
             i++;
         if (i == nb_max) {
-            w->delai = 0.0f;   // tableau plein : on réessaie à l'image suivante
+            w->delai = 0.0f;  
             return;
         }
         enemy_init(&ennemis[i], (float)level->carte.entry.x, (float)level->carte.entry.y, type);

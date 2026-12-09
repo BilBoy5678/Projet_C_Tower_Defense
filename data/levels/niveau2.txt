@@ -1,4 +1,4 @@
-# Niveau 2 : serpent a couloirs de 2 cases, un seul couloir doit rester ouvert.
+# Niveau 2 : Serpent
 nom=Serpent
 argent=205
 vies=8
