@@ -242,11 +242,13 @@ static void mettre_a_jour(Partie *p, float dt, const EnemyType *etypes, int nb_e
 
     // 3. Déplacement : ceux qui atteignent la sortie font perdre une vie
     for (int i = 0; i < MAX_ENNEMIS; i++) {
+        enemy_update_effects(&p->ennemis[i], dt);   // pour la brûlure
         if (map_move_enemy(&p->ennemis[i], dt, p->dist))
             game_perdre_vie(&p->jeu);
     }
 
     // 4. Les tours attaquent, puis les projectiles avancent
+    tower_apply_auras(p->tourelles, p->nb_tourelles);
     for (int i = 0; i < p->nb_tourelles; i++) {
         float recharge_avant = p->tourelles[i].recharge;
         tower_update(&p->tourelles[i], p->ennemis, MAX_ENNEMIS, p->projectiles, MAX_PROJECTILES, dt);
@@ -298,11 +300,13 @@ static void texte_centre(SDL_Surface *ecran, int y, const char *s, Uint8 r, Uint
 static void couleur_tour(const Tower *t, Uint8 *r, Uint8 *g, Uint8 *b) {
     if (t->behavior == behavior_area)       { *r = 255; *g = 140; *b = 0; }     // orange
     else if (t->behavior == behavior_slow)  { *r = 120; *g = 220; *b = 255; }   // bleu clair
+    else if (t->behavior == behavior_amplify) { *r = 20; *g = 255; *b = 80; }   // vert clair
     else                                    { *r = 70;  *g = 130; *b = 200; }   // bleu
 }
 
 static void couleur_orbe(OrbType type, Uint8 *r, Uint8 *g, Uint8 *b) {
     if (type == ORB_PUISSANCE) { *r = 255; *g = 90;  *b = 60; }
+    else if (type == ORB_BRULURE)   { *r = 255; *g = 160; *b = 0; }
     else                       { *r = 80;  *g = 220; *b = 220; }
 }
 
@@ -378,6 +382,8 @@ static void dessiner_ennemis(SDL_Surface *ecran, const Partie *p) {
             circleRGBA(ecran, x, y, 12, 120, 220, 255, 255);    // contour bleu = ralenti
         if (e->bouclier > 0)
             circleRGBA(ecran, x, y, 14, 255, 255, 255, 255);    // contour blanc = bouclier actif
+        if (e->brulure > 0.0f)
+            circleRGBA(ecran, x, y, 16, 255, 140, 0, 255);      // contour orange = brûlure
         int largeur_vie = 20 * e->pv / e->pv_max;
         if (largeur_vie < 0)
             largeur_vie = 0;
@@ -386,8 +392,7 @@ static void dessiner_ennemis(SDL_Surface *ecran, const Partie *p) {
     }
 }
 
-static void dessiner_hud(SDL_Surface *ecran, const Partie *p, const TowerType *types, int nb_types, int choix,
-                         int numero) {
+static void dessiner_hud(SDL_Surface *ecran, const Partie *p, const TowerType *types, int nb_types, int choix, int numero) {
     int y0 = HAUTEUR_CARTE;
     char buf[256];
 
@@ -422,7 +427,7 @@ static void dessiner_hud(SDL_Surface *ecran, const Partie *p, const TowerType *t
         int cout = tower_upgrade_cost(t);
         if (cout >= 0)
             snprintf(amelio, sizeof(amelio), "%d", cout);
-        int degats_reels = orb_modify_damage(&t->orbe, t->degats);   // dégâts avec le bonus de l'orbe
+                int degats_reels = tower_damage(t);   // DGT base + orbe + amplificateur
         snprintf(buf, sizeof(buf), "%s niv %d/%d | degats %d | portee %.1f | orbe: %s | U: ameliorer %s | V: vendre +%d",
                  t->type->nom, t->niveau, NIVEAU_MAX, degats_reels, t->portee, orbe, amelio, tower_sell_value(t));
         texte(ecran, 8, y0 + 46, buf, 255, 230, 120);
