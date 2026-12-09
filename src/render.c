@@ -15,6 +15,18 @@ static void texte_centre(SDL_Surface *ecran, int y, const char *texte, Uint8 r, 
     stringRGBA(ecran, x, y, texte, r, g, b, 255);
 }
 
+// Affiche la zone de tir de la tour avant de la poser
+static void render_apercu(SDL_Surface *ecran, const Partie *p){
+    int sx, sy, gx, gy;
+    SDL_GetMouseState(&sx, &sy);
+    if (sy >= HAUTEUR_CARTE) return;
+    map_pixel_to_grid(sx, sy, &gx, &gy);
+    if (gx < 0 || gx >= MAP_WIDTH || gy < 0 || gy >= MAP_HEIGHT) return;
+    if (p->niveau.carte.grid[gy][gx] != TILE_EMPTY) return;
+    int rayon = (int)(p->types_tours[p->type_choisi].portee * TILE_SIZE);
+    circleRGBA(ecran, centre(gx), centre(gy), rayon, 255, 255, 255, 60);
+}
+
 static void render_tours(SDL_Surface *ecran, const Partie *p){
     for (int i = 0; i < p->nb_tours; i++){
         const Tower *t = &p->tours[i];
@@ -39,6 +51,8 @@ static void render_tours(SDL_Surface *ecran, const Partie *p){
         }
     }
 }
+
+
 // Fonction qui dessine les ennemis et leurs caractéristiques comme leurs vies ou leurs boucliers
 static void render_ennemis(SDL_Surface *ecran, const Partie *p){
     for (int i = 0; i < MAX_ENNEMIS; i++){
@@ -99,9 +113,12 @@ static void render_hud(SDL_Surface *ecran, const Partie *p){
         stringRGBA(ecran, 8, HAUTEUR_CARTE + 46, "Clic: poser/selectionner | Espace: vague | P: chemin | R: recommencer",
                    170, 170, 190, 255);
     }
-
-    snprintf(texte, sizeof(texte), "Orbe choisie (O: changer, E: equiper) : %s x%d",
-             orb_name(p->orbe_choisie), p->orbes[p->orbe_choisie]);
+    int pos = snprintf(texte, sizeof(texte), "Orbes (O: choisir, E: equiper) :");
+    for (int o = ORB_PUISSANCE; o < NB_TYPES_ORBE; o++){
+        const char *etoile = "";
+        if (o == (int)p->orbe_choisie) etoile = "*";
+        pos += snprintf(texte + pos, sizeof(texte) - pos, " %s%s x%d", etoile, orb_name(o), p->orbes[o]);
+    }
     stringRGBA(ecran, 8, HAUTEUR_CARTE + 62, texte, 200, 200, 255, 255);
 }
 // Message temporaire 
@@ -128,7 +145,7 @@ void render_partie(SDL_Surface *ecran, const Partie *p, int afficher_chemin){
     SDL_FillRect(ecran, NULL, SDL_MapRGB(ecran->format, 30, 30, 30));
     map_render(&p->niveau.carte, ecran);
     if (afficher_chemin) map_render_path(&p->niveau.carte, p->dist, ecran);
-
+    render_apercu(ecran, p);
     render_tours(ecran, p);
     render_ennemis(ecran, p);
     render_projectiles(ecran, p);
